@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSS LTD EOOD | Computer Systems Design & IT Consulting</title>
+    <meta name="description" content="Professional computer systems design, technical services, and IT consulting based in Sofia, Bulgaria.">
+    <style>
+        /* DESIGN SYSTEM: ENTERPRISE B2B / CLEAN DASHBOARD */
+        :root {
+            --navy-900: #0F172A;      /* Deep Corporate Navy */
+            --navy-800: #1E293B;
+            --emerald-600: #059669;   /* Success / Tech Green */
+            --emerald-500: #10B981;
+            --slate-50: #F8FAFC;      /* Light Gray Background */
+            --slate-200: #E2E8F0;     /* Borders */
+            --slate-600: #475569;     /* Muted Text */
+            --white: #FFFFFF;
+            
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--navy-900);
+            background-color: var(--slate-50);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Technical Grid Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(var(--slate-200) 1px, transparent 1px),
+                linear-gradient(90deg, var(--slate-200) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.4;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--slate-200);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            width: 28px; height: 28px;
+            background: var(--navy-900);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-icon::after {
+            content: ''; width: 12px; height: 12px;
+            background: var(--emerald-500);
+            border-radius: 50%;
+        }
+
+        .nav-links { display: flex; gap: 35px; font-weight: 600; font-size: 0.9rem; }
+        .nav-links a { text-decoration: none; color: var(--slate-600); transition: color 0.2s; }
+        .nav-links a:hover { color: var(--emerald-600); }
+
+        .btn-nav {
+            background: var(--navy-900);
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .btn-nav:hover { background: var(--emerald-600); }
+
+        /* --- HERO SECTION --- */
+        header {
+            padding: 160px 5% 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            min-height: 90vh;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--emerald-600);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        header h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            font-weight: 800;
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+            color: var(--navy-900);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--slate-600);
+            margin-bottom: 40px;
+            max-width: 550px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--emerald-600);
+            color: var(--white);
+            padding: 16px 36px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.2s;
+            box-shadow: 0 10px 15px -3px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--navy-900);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.3);
+        }
+
+        /* Abstract IT Graphic */
+        .hero-graphic {
+            position: relative;
+            height: 500px;
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .graphic-bar {
+            height: 24px;
+            background: var(--slate-50);
+            border-radius: 12px;
+            border: 1px solid var(--slate-200);
+            position: relative;
+            overflow: hidden;
+        }
+        .graphic-bar::after {
+            content: ''; position: absolute; top: 0; left: 0; height: 100%;
+            background: var(--navy-900); border-radius: 12px;
+        }
+        .graphic-bar:nth-child(1)::after { width: 85%; }
+        .graphic-bar:nth-child(2)::after { width: 60%; background: var(--emerald-500); }
+        .graphic-bar:nth-child(3)::after { width: 40%; }
+
+        .graphic-box {
+            flex: 1;
+            background: repeating-linear-gradient(45deg, var(--slate-50) 0, var(--slate-50) 10px, var(--white) 10px, var(--white) 20px);
+            border: 1px dashed var(--slate-200);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--slate-600);
+            font-weight: 600;
+        }
+
+        /* --- IT SERVICES --- */
+        .section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--navy-900);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+            border-color: var(--emerald-500);
+        }
+
+        .service-icon {
+            width: 50px; height: 50px;
+            background: var(--navy-900);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--navy-900);
+        }
+
+        .service-card p {
+            color: var(--slate-600);
+            font-size: 0.95rem;
+        }
+
+        /* --- B2B APP PROMO (CRITICAL FOR GOOGLE PLAY CONSOLE) --- */
+        .app-promo {
+            background: var(--navy-900);
+            border-radius: 32px;
+            padding: 80px 5%;
+            margin: 60px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-promo::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -10%;
+            width: 50vw; height: 50vw;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 60%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .app-text h2 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .app-text p {
+            color: #94A3B8;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .app-list { list-style: none; margin: 30px 0; }
+        .app-list li {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        .app-list li::before {
+            content: '✓';
+            color: var(--emerald-500);
+            font-weight: bold;
+            background: rgba(16, 185, 129, 0.1);
+            width: 24px; height: 24px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+        }
+
+        /* CSS App Dashboard Mockup */
+        .app-mockup {
+            width: 100%;
+            max-width: 320px;
+            height: 600px;
+            margin: 0 auto;
+            background: var(--slate-50);
+            border: 12px solid var(--navy-800);
+            border-radius: 36px;
+            padding: 15px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mockup-notch {
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 100px; height: 24px;
+            background: var(--navy-800);
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
+
+        .mockup-header {
+            margin-top: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--slate-200);
+            text-align: center;
+        }
+        .mockup-header h4 { color: var(--navy-900); font-size: 1.1rem; }
+        .mockup-header span { font-size: 0.75rem; color: var(--emerald-600); font-weight: 600; }
+
+        .mockup-widget {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .widget-title { font-size: 0.8rem; color: var(--slate-600); text-transform: uppercase; font-weight: 700; margin-bottom: 10px; }
+        .widget-value { font-size: 1.5rem; font-weight: 800; color: var(--navy-900); display: flex; align-items: center; justify-content: space-between;}
+        .widget-status { width: 12px; height: 12px; background: var(--emerald-500); border-radius: 50%; box-shadow: 0 0 8px var(--emerald-500);}
+
+        .mockup-btn {
+            margin-top: auto;
+            background: var(--navy-900);
+            color: var(--white);
+            text-align: center;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* --- VERIFICATION REGISTRY (D&B EXACT MATCH) --- */
+        .registry-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+        }
+
+        .data-panel {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--emerald-600);
+        }
+
+        .data-row {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--slate-50);
+        }
+        .data-row:last-child { border: none; margin: 0; padding: 0; }
+
+        .data-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--slate-600);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .data-value {
+            font-size: 1.05rem;
+            color: var(--navy-900);
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid var(--slate-200);
+            border-radius: 8px;
+            font-family: var(--font-sans);
+            background: var(--white);
+            transition: all 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--emerald-500);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--white);
+            border-top: 1px solid var(--slate-200);
+            padding: 80px 5% 40px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            color: var(--navy-900);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a {
+            color: var(--slate-600);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover { color: var(--emerald-600); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--slate-200);
+            color: var(--slate-600);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 992px) {
+            header, .app-promo, .registry-grid { grid-template-columns: 1fr; }
+            header { padding-top: 120px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <div class="logo-icon"></div>
+            HSS LTD EOOD
+        </div>
+        <div class="nav-links">
+            <a href="#services">IT Services</a>
+            <a href="#app">Admin Portal App</a>
+            <a href="#registry">Corporate Identity</a>
+            <a href="#contact" class="btn-nav">Client Login</a>
+        </div>
+    </nav>
+
+    <header>
+        <div>
+            <div class="hero-tag">Computer Systems Design & Consulting</div>
+            <h1>Engineering Resilient <br>IT Infrastructure.</h1>
+            <p>HSS LTD EOOD provides professional, scientific, and technical services tailored for enterprise operations in Sofia, Bulgaria. We build secure and scalable computer systems.</p>
+            <a href="#app" class="btn-primary">Explore Mobile Solutions</a>
+        </div>
+        <div class="hero-graphic">
+            <div class="graphic-bar"></div>
+            <div class="graphic-bar"></div>
+            <div class="graphic-bar"></div>
+            <div class="graphic-box">SECURE SERVER MESH ONLINE</div>
+        </div>
+    </header>
+
+    <section id="services" class="section">
+        <div class="section-header">
+            <h2>Technical Core Competencies</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">&lt;/&gt;</div>
+                <h3>Computer Systems Design</h3>
+                <p>Architecting robust, fault-tolerant corporate networks and scalable computer systems customized for complex business environments.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>Technical Services</h3>
+                <p>Delivering comprehensive Professional, Scientific, and Technical Services, including ongoing IT infrastructure support and maintenance.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛡️</div>
+                <h3>IT Consulting</h3>
+                <p>Providing expert advisory under Computer related services (nec), specializing in cybersecurity audits and strategic technology deployment.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="app" class="section" style="padding-top: 0;">
+        <div class="app-promo">
+            <div class="app-text">
+                <div class="hero-tag" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: #fff;">Google Play Developer Partner</div>
+                <h2>HSS Admin Portal App</h2>
+                <p style="color: #E2E8F0; font-size: 1.15rem; font-weight: 600;">
+                    To provide our enterprise clients with complete transparency and control over their IT infrastructure, <strong>HSS LTD EOOD develops and maintains a proprietary B2B mobile application.</strong>
+                </p>
+                <p>
+                    The <em>HSS Admin Portal</em> allows partnered system administrators and executives to securely monitor server health, manage active support tickets, and review critical network logs directly from their Android devices.
+                </p>
+                
+                <ul class="app-list">
+                    <li>Real-time monitoring of corporate computer systems.</li>
+                    <li>Secure IT Helpdesk ticketing and remote resolution tracking.</li>
+                    <li>Instant push notifications for critical server events.</li>
+                    <li>Encrypted access to technical infrastructure documentation.</li>
+                </ul>
+            </div>
+            
+            <div class="app-mockup">
+                <div class="mockup-notch"></div>
+                <div class="mockup-header">
+                    <h4>HSS Admin Portal</h4>
+                    <span>Client: Enterprise Alpha</span>
+                </div>
+                
+                <div class="mockup-widget">
+                    <div class="widget-title">Main Server Cluster</div>
+                    <div class="widget-value">
+                        Online
+                        <div class="widget-status"></div>
+                    </div>
+                </div>
+
+                <div class="mockup-widget">
+                    <div class="widget-title">Active Support Tickets</div>
+                    <div class="widget-value" style="color: var(--emerald-600);">02 Open</div>
+                    <div style="font-size: 0.8rem; color: var(--slate-600); margin-top: 5px;">Last updated: 2 mins ago</div>
+                </div>
+
+                <div class="mockup-btn">Review Security Logs</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="registry" class="section">
+        <div class="section-header">
+            <h2>Corporate Verification</h2>
+        </div>
+        <div class="registry-grid">
+            
+            <div class="data-panel">
+                <div class="data-row">
+                    <span class="data-label">Legal Entity Name</span>
+                    <span class="data-value">HSS LTD EOOD</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Key Principal</span>
+                    <span class="data-value">ANTON KARAPETROV</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Industry Classification</span>
+                    <span class="data-value" style="font-size: 0.95rem;">
+                        • Computer Systems Design and Related Services<br>
+                        • Professional, Scientific, and Technical Services<br>
+                        • Computer related services, nec
+                    </span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Registered Headquarters</span>
+                    <span class="data-value" style="font-size: 0.95rem;">
+                        51 G Cherni Vrah str./blvd. Fl. 3, Office 33<br>
+                        Sofia, Stolichna, 1407<br>
+                        Bulgaria
+                    </span>
+                </div>
+                <div class="data-row" style="border: none;">
+                    <span class="data-label">Official Support Channel</span>
+                    <span class="data-value" style="color: var(--emerald-600);">info@hssbg.cloud</span>
+                </div>
+            </div>
+
+            <div id="contact">
+                <h3 style="font-family: var(--font-display); font-size: 1.8rem; color: var(--navy-900); margin-bottom: 20px;">Client Portal Access</h3>
+                <p style="color: var(--slate-600); margin-bottom: 30px;">For technical support regarding your designed computer systems or to request access credentials for the HSS Admin Portal App, please submit a ticket.</p>
+                
+                <form onsubmit="event.preventDefault();">
+                    <input type="text" placeholder="Company Name / Client ID" required>
+                    <input type="email" placeholder="Authorized Corporate Email" required>
+                    <textarea placeholder="Describe your IT infrastructure inquiry..." rows="4" required></textarea>
+                    <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer;">Submit IT Ticket</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 15px;">
+                    <div class="logo-icon"></div>
+                    HSS LTD EOOD
+                </div>
+                <p style="color: var(--slate-600); font-size: 0.9rem;">Building secure, scalable, and professional IT infrastructures and computer systems across Bulgaria.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>App Developer Policies</h4>
+                <ul>
+                    <li><a href="#">Google Play Publisher Status</a></li>
+                    <li><a href="#">Report App Technical Bug</a></li>
+                    <li><a href="#" style="color: var(--navy-900); font-weight: bold;">Request Account & Data Deletion</a></li>
+                    <li><a href="#">Security & App Permissions</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Legal & Compliance</h4>
+                <ul>
+                    <li><a href="#">IT Service Level Agreement (SLA)</a></li>
+                    <li><a href="#">Privacy Policy (GDPR)</a></li>
+                    <li><a href="#">Consulting Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 HSS LTD EOOD. Registered in Bulgaria. Technical Services Online.
+        </div>
+    </footer>
+
+</body>
+</html>
